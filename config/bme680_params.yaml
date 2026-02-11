@@ -1,0 +1,33 @@
+bme680_env_node:
+  ros__parameters:
+    # ── Fake Mode ──────────────────────────────────────
+    fake_mode: true             # true: random data, false: real I2C
+
+    # ── I2C Settings ────────────────────────────────────
+    i2c_bus: 1                  # /dev/i2c-1
+    device_address: 0x76        # BME680 default (SDO=GND), 0x77 if SDO=VDDIO
+
+    # ── Publish Rate ────────────────────────────────────
+    publish_rate: 1.0           # Hz (forced mode, gas measurement ~180ms)
+
+    # ── TF Frame ────────────────────────────────────────
+    frame_id: "bme680_link"
+
+    # ── Oversampling ────────────────────────────────────
+    #   0=skip  1=x1  2=x2  3=x4  4=x8  5=x16
+    pressure_oversampling: 5    # x16 (ultra high resolution)
+    temperature_oversampling: 2 # x2
+    humidity_oversampling: 1    # x1
+
+    # ── IIR Filter ──────────────────────────────────────
+    #   0=off  1=2  2=4  3=8  4=16
+    iir_filter: 4               # coefficient 16
+
+    # ── Gas Heater ──────────────────────────────────────
+    gas_heater_temp: 320        # Target heater temperature (°C)
+    gas_heater_duration: 150    # Heater duration (ms)
+
+    # ── Variance ────────────────────────────────────────
+    pressure_variance: 0.0       # 0 = unknown
+    temperature_variance: 0.0    # 0 = unknown
+    humidity_variance: 0.0       # 0 = unknown
